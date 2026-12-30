@@ -6,15 +6,11 @@ services:
     region: oregon
     healthCheckPath: /health
     disk:
-      name: loopcast-video
+      name: loopcast-data
       mountPath: /data
       sizeGB: 10
     envVars:
       - key: NODE_ENV
         value: production
-      - key: VIDEO_DIR
-        value: /data/video
-      - key: DASHBOARD_PASSWORD
-        sync: false
-      - key: YOUTUBE_STREAM_KEY
-        sync: false
+      - key: DATA_DIR
+        value: /data

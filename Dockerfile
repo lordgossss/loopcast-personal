@@ -12,7 +12,7 @@ COPY public ./public
 
 ENV NODE_ENV=production
 ENV PORT=10000
-ENV VIDEO_DIR=/data/video
+ENV DATA_DIR=/data
 EXPOSE 10000
 
 CMD ["npm", "start"]

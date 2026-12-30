@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: loopcast
+    runtime: docker
+    plan: standard
+    region: oregon
+    healthCheckPath: /health
+    disk:
+      name: loopcast-video
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VIDEO_DIR
+        value: /data/video
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: YOUTUBE_STREAM_KEY
+        sync: false
